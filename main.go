@@ -17,7 +17,6 @@ var Options struct {
 	gadgetChain gadgetchains.GadgetChainType
 	Formatter   string
 	formatter   formatters.FormatterType
-	Command     string
 }
 
 var (
@@ -45,8 +44,6 @@ func init() {
 
 	YsoSerialCommand.PersistentFlags().StringVarP(&Options.Formatter, "formatter", "f", "bin", "Formatter to use, available: "+
 		strings.Join(slices.Collect(maps.Keys(formattersMap)), ", "))
-	YsoSerialCommand.PersistentFlags().StringVarP(&Options.Command, "command", "c", "", "Command to execute (required)")
-	YsoSerialCommand.MarkPersistentFlagRequired("command")
 }
 
 var YsoSerialCommand = &cobra.Command{
@@ -67,7 +64,7 @@ It supports various gadget chains and serialization formats to create malicious 
 		return nil
 	},
 	Run: func(cmd *cobra.Command, args []string) {
-		bytes, err := dotnet.Generate(Options.Command, Options.gadgetChain, Options.formatter)
+		bytes, err := dotnet.Generate(strings.Join(args, " "), Options.gadgetChain, Options.formatter)
 		if err != nil {
 			fmt.Println("Error:", err)
 			return
