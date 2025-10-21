@@ -1,4 +1,4 @@
-# SecWhiteSay/YsoYsoSerial.net .NET Deserialization Payload Generator in Go
+# Esonhugh/YsoYsoSerial.net .NET Deserialization Payload Generator in Go
 
 This project is a Go language implementation of a .NET deserialization payload generator, inspired by the structure and logic of a similar Ruby-based utility. It provides tools to construct and format NRBF (Nerocros-Readable Binary Format) streams for generating gadget chains used in .NET deserialization exploits.
 
@@ -39,9 +39,9 @@ import (
     "fmt"
 	"log"
     
-    "github.com/secwhitesay/ysoysoserial.net/dotnet"
-    "github.com/secwhitesay/ysoysoserial.net/dotnet/formatters"
-    "github.com/secwhitesay/ysoysoserial.net/dotnet/gadgetchains"
+    "github.com/esonhugh/ysoysoserial.net/dotnet"
+    "github.com/esonhugh/ysoysoserial.net/dotnet/formatters"
+    "github.com/esonhugh/ysoysoserial.net/dotnet/gadgetchains"
 )
 
 func main() {
